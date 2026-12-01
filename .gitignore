@@ -1,0 +1,9 @@
+# Private or internal: never publish
+data/
+scripts/
+test/
+README.md
+.claude/
+node_modules/
+*.zip
+.DS_Store

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBD Reply Assist</title>
+<meta name="description" content="Suggested Gmail replies in Andrew's voice, for PBD Project.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --white: #FFFFFF; --black: #1F212F; --teal: #04849E; --blue: #143575;
+    --lilac: #86A2DF; --green: #4DB3A7; --line: #DDE3EE; --soft: #F4F7FB;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--white); color: var(--black);
+         font: 400 17px/1.6 Roboto, system-ui, sans-serif; }
+  h1, h2, h3 { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", sans-serif; margin: 0; }
+  header { background: var(--blue); color: var(--white); padding: 18px 16px; }
+  header .wrap { display: flex; align-items: center; gap: 10px; font-weight: 500; letter-spacing: .02em; }
+  header img { height: 40px; width: auto; display: block; }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .hero { background: var(--blue); color: var(--white); padding: 40px 16px 64px; }
+  .hero h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.1; }
+  .hero p { max-width: 600px; color: #D6DFF2; font-size: 19px; margin: 16px 0 28px; }
+  .btn { display: inline-block; background: var(--teal); color: var(--white); text-decoration: none;
+         font-weight: 500; padding: 15px 26px; transition: background .25s ease, transform .25s ease; }
+  .btn:hover { background: #036E84; transform: translateY(-1px); }
+  .meta { display: block; margin-top: 12px; font-size: 14px; color: var(--lilac); max-width: 640px; }
+  .meta strong { color: var(--white); font-weight: 500; }
+  .tabs { display: inline-flex; border: 1px solid rgba(255,255,255,.25); margin-bottom: 20px; }
+  .tabs button { font: 500 15px Roboto, sans-serif; color: #D6DFF2; background: transparent; border: 0;
+                 padding: 10px 22px; cursor: pointer; transition: background .25s ease, color .25s ease; }
+  .tabs button[aria-selected="true"] { background: var(--white); color: var(--blue); }
+  .tabs button:focus-visible, .btn:focus-visible { outline: 2px solid var(--lilac); outline-offset: 2px; }
+  .pane { animation: fade .35s ease both; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn.alt { background: transparent; border: 1px solid var(--teal); color: var(--white); }
+  .btn.alt:hover { background: rgba(4,132,158,.25); }
+  main { padding: 48px 16px 64px; }
+  section + section { margin-top: 48px; }
+  h2 { font-size: 26px; margin-bottom: 16px; }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; display: grid; gap: 12px; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; gap: 14px;
+                border: 1px solid var(--line); padding: 16px; }
+  ol.steps li::before { content: counter(s); background: var(--teal); color: var(--white);
+                        font-weight: 700; display: grid; place-items: center; height: 40px; }
+  code, kbd { font-family: ui-monospace, Consolas, monospace; font-size: 15px; background: var(--soft);
+              padding: 2px 6px; border: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .card { background: var(--soft); padding: 18px; border-left: 4px solid var(--teal); }
+  .card h3 { font-size: 18px; margin-bottom: 6px; }
+  .card p { margin: 0; font-size: 15px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 16px; font-size: 14px; color: #5B6072; }
+  @media (prefers-reduced-motion: reduce) { .btn, .tabs button { transition: none; } .pane { animation: none; } }
+  ol.steps li { grid-template-columns: 40px minmax(0, 1fr); }
+  ol.steps li > div { min-width: 0; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a href="https://www.pbdproject.org"><img src="pbd-logo-white.png" alt="PBD Project"></a></div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>PBD Reply Assist</h1>
+    <p>Suggested Gmail replies in your voice, with PBD context, like Grammarly for whole replies. You pick a version, edit it, and send it yourself. It never sends anything.</p>
+    <a class="btn" href="https://github.com/adminviv/pbd-gmail-assist/releases/latest/download/PBD-Reply-Assist.zip">Download for Chrome</a>
+    <span class="meta">Works in Chrome (also Edge, Brave, Arc) on Windows or Mac · Gmail on a computer · about 300 KB · free</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <section>
+    <h2>Set up (one time, about 5 minutes)</h2>
+    <ol class="steps">
+      <li><div>Open the downloaded <strong>PBD-Reply-Assist.zip</strong> (double-click it; on Windows choose <strong>Extract all</strong>). Move the <strong>PBD Reply Assist</strong> folder into <strong>Documents</strong> and keep it there. Chrome runs the app from this folder, so don't delete it.</div></li>
+      <li><div>In Chrome, go to <code>chrome://extensions</code> (type it in the address bar). Turn on <strong>Developer mode</strong> at the top right.</div></li>
+      <li><div>Click <strong>Load unpacked</strong> and choose the <strong>PBD Reply Assist</strong> folder (click it once, then <strong>Select Folder</strong>). A <strong>PBD Reply Assist</strong> card appears.</div></li>
+      <li><div>Click the puzzle-piece icon next to the address bar, then <strong>PBD Reply Assist</strong>. Paste the PBD key and workspace ID Genevieve sends you, then click <strong>Save</strong>. They are saved only in this browser.</div></li>
+      <li><div>Refresh Gmail. That's it.</div></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Using it</h2>
+    <div class="grid">
+      <div class="card"><h3>Open a reply</h3><p>Click <strong>Reply</strong> or <strong>Reply all</strong> as usual. A small <strong>✦ PBD</strong> badge appears in the corner of the reply box.</p></div>
+      <div class="card"><h3>Get suggestions</h3><p>Click the badge. Optionally type what you want to say ("yes to Thursday"), then <strong>Suggest replies</strong>. Three versions appear in a few seconds.</p></div>
+      <div class="card"><h3>Add a version</h3><p><strong>Add this version</strong> puts it where your cursor is. Edit and send it yourself. <kbd>Ctrl</kbd>+<kbd>Z</kbd> (Mac: <kbd>Cmd</kbd>+<kbd>Z</kbd>) undoes it.</p></div>
+      <div class="card"><h3>Related papers</h3><p>On science emails it also suggests papers from PBD's research list, with links you can copy in.</p></div>
+      <div class="card"><h3>Private</h3><p>Nothing happens until you click. Then only the open email goes to Claude (PBD's account) to write the suggestions. It never sends email.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Update to a new version</h2>
+    <ol class="steps">
+      <li><div><a class="btn" href="https://github.com/adminviv/pbd-gmail-assist/releases/latest/download/PBD-Reply-Assist.zip">Download the latest version</a></div></li>
+      <li><div>Unzip it and replace the old <strong>PBD Reply Assist</strong> folder in Documents with the new one (choose <strong>Replace</strong>).</div></li>
+      <li><div>On <code>chrome://extensions</code>, click <strong>Update</strong> at the top, then refresh Gmail. Your key stays saved.</div></li>
+    </ol>
+  </section>
+</main>
+
+<footer><div class="wrap">PBD Project · Questions: admin@pbdproject.org</div></footer>
+</body>
+</html>
