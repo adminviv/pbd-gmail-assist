@@ -58,6 +58,11 @@
   @media (prefers-reduced-motion: reduce) { .btn, .tabs button { transition: none; } .pane { animation: none; } }
   ol.steps li { grid-template-columns: 40px minmax(0, 1fr); }
   ol.steps li > div { min-width: 0; overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  .tabs.os { border: 1px solid var(--blue); }
+  .tabs.os button { color: var(--blue); background: var(--white); font-weight: 500; }
+  .tabs.os button[aria-selected="true"] { background: var(--blue); color: var(--white); }
+  .hint { font-size: 15px; color: #4A5068; margin: 14px 0 0; }
 </style>
 </head>
 <body>
@@ -75,13 +80,27 @@
 <main class="wrap">
   <section>
     <h2>Set up (one time, about 5 minutes)</h2>
-    <ol class="steps">
-      <li><div>Open the downloaded <strong>PBD-Reply-Assist.zip</strong> (double-click it; on Windows choose <strong>Extract all</strong>). Move the <strong>PBD Reply Assist</strong> folder into <strong>Documents</strong> and keep it there. Chrome runs the app from this folder, so don't delete it.</div></li>
-      <li><div>In Chrome, go to <code>chrome://extensions</code> (type it in the address bar). Turn on <strong>Developer mode</strong> at the top right.</div></li>
-      <li><div>Click <strong>Load unpacked</strong> and choose the <strong>PBD Reply Assist</strong> folder (click it once, then <strong>Select Folder</strong>). A <strong>PBD Reply Assist</strong> card appears.</div></li>
-      <li><div>Click the puzzle-piece icon next to the address bar, then <strong>PBD Reply Assist</strong>. Paste the PBD key and workspace ID Genevieve sends you, then click <strong>Save</strong>. They are saved only in this browser.</div></li>
-      <li><div>Refresh Gmail. That's it.</div></li>
+    <div class="tabs os" role="tablist" aria-label="Choose your computer">
+      <button role="tab" id="tab-win" aria-controls="pane-win" aria-selected="true">Windows</button>
+      <button role="tab" id="tab-mac" aria-controls="pane-mac" aria-selected="false">Mac</button>
+    </div>
+    <ol class="steps pane" id="pane-win" role="tabpanel" aria-labelledby="tab-win">
+      <li><div>Open <strong>File Explorer</strong> → <strong>Downloads</strong>. Right-click <strong>PBD-Reply-Assist.zip</strong> → <strong>Extract all</strong> → <strong>Extract</strong>.</div></li>
+      <li><div>Drag the <strong>PBD Reply Assist</strong> folder into <strong>Documents</strong> and keep it there. Chrome runs the app from this folder.</div></li>
+      <li><div>In Chrome, type <code>chrome://extensions</code> in the address bar. Turn on <strong>Developer mode</strong> at the top right.</div></li>
+      <li><div>Click <strong>Load unpacked</strong> → open <strong>Documents</strong> → click <strong>PBD Reply Assist</strong> once → <strong>Select Folder</strong>.</div></li>
+      <li><div>The settings page opens by itself. Paste the PBD key and workspace ID Genevieve sends you, then click <strong>Save</strong>.</div></li>
+      <li><div>Refresh Gmail with <kbd>Ctrl</kbd>+<kbd>R</kbd>. Done.</div></li>
     </ol>
+    <ol class="steps pane" id="pane-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+      <li><div>Open <strong>Finder</strong> → <strong>Downloads</strong>. Double-click <strong>PBD-Reply-Assist.zip</strong>; it unzips into a <strong>PBD Reply Assist</strong> folder (sometimes this happens by itself).</div></li>
+      <li><div>Drag the <strong>PBD Reply Assist</strong> folder into <strong>Documents</strong> and keep it there. Chrome runs the app from this folder.</div></li>
+      <li><div>In Chrome, type <code>chrome://extensions</code> in the address bar. Turn on <strong>Developer mode</strong> at the top right.</div></li>
+      <li><div>Click <strong>Load unpacked</strong> → open <strong>Documents</strong> → click <strong>PBD Reply Assist</strong> once → <strong>Select</strong>. If the Mac asks to let Chrome open files in Documents, click <strong>Allow</strong>.</div></li>
+      <li><div>The settings page opens by itself. Paste the PBD key and workspace ID Genevieve sends you, then click <strong>Save</strong>.</div></li>
+      <li><div>Refresh Gmail with <kbd>Cmd</kbd>+<kbd>R</kbd>. Done.</div></li>
+    </ol>
+    <p class="hint">Error "Manifest file is missing"? You picked the wrong folder. Pick the <strong>PBD Reply Assist</strong> folder itself, the one with <code>manifest.json</code> inside.</p>
   </section>
 
   <section>
@@ -99,11 +118,24 @@
     <h2>Update to a new version</h2>
     <ol class="steps">
       <li><div><a class="btn" href="https://github.com/adminviv/pbd-gmail-assist/releases/latest/download/PBD-Reply-Assist.zip">Download the latest version</a></div></li>
-      <li><div>Unzip it and replace the old <strong>PBD Reply Assist</strong> folder in Documents with the new one (choose <strong>Replace</strong>).</div></li>
+      <li><div>Unzip it (Windows: right-click → <strong>Extract all</strong>; Mac: double-click), then drag the new <strong>PBD Reply Assist</strong> folder into Documents and choose <strong>Replace</strong>.</div></li>
       <li><div>On <code>chrome://extensions</code>, click <strong>Update</strong> at the top, then refresh Gmail. Your key stays saved.</div></li>
     </ol>
   </section>
 </main>
+
+<script>
+  // Show the visitor's own computer first; either tab can still be picked.
+  function show(os) {
+    for (const k of ["win", "mac"]) {
+      document.getElementById("tab-" + k).setAttribute("aria-selected", String(k === os));
+      document.getElementById("pane-" + k).hidden = k !== os;
+    }
+  }
+  document.getElementById("tab-win").onclick = () => show("win");
+  document.getElementById("tab-mac").onclick = () => show("mac");
+  show(/Mac/.test(navigator.platform || navigator.userAgent) ? "mac" : "win");
+</script>
 
 <footer><div class="wrap">PBD Project · Questions: admin@pbdproject.org</div></footer>
 </body>
